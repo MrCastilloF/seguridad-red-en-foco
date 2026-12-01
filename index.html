@@ -30,6 +30,10 @@
     </div>
 
     <div class="cabecera-acciones">
+      <button class="boton fantasma" type="button" id="abrir-inventario" aria-haspopup="dialog" aria-controls="inventario" title="Ver las 16 líneas del BOM">
+        <svg class="icono" aria-hidden="true"><use href="#i-inspector"></use></svg>
+        <span>Inventario BOM</span>
+      </button>
       <button class="boton fantasma" type="button" data-control="reiniciar" title="Volver a la vista de conjunto (R)">
         <svg class="icono" aria-hidden="true"><use href="#i-reiniciar"></use></svg>
         <span>Restablecer vista</span>
@@ -224,5 +228,31 @@
 </svg>
 
 <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/inventario.js"></script>
+  <div class="inventario" id="inventario" role="dialog" aria-modal="true" aria-labelledby="inventario-titulo" hidden>
+    <div class="inventario-panel">
+      <header class="inventario-cabeza">
+        <div>
+          <p class="inventario-eyebrow">Lista de materiales · 16 líneas</p>
+          <h2 id="inventario-titulo">Todo lo que compone la solución</h2>
+        </div>
+        <button class="icono-boton" type="button" id="cerrar-inventario" aria-label="Cerrar inventario">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="inventario-tabla-envoltura">
+        <table class="inventario-tabla">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Elemento</th><th scope="col">SKU</th><th scope="col">Tipo</th><th scope="col" class="num">Cant.</th><th scope="col">Dónde está en la demo</th></tr>
+          </thead>
+          <tbody id="inventario-cuerpo"></tbody>
+          <tfoot>
+            <tr><td colspan="4">Total de unidades del BOM</td><td class="num" id="inventario-total">–</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="inventario-pie">Los equipos se dibujan por familia: cada nodo muestra las unidades reales de su línea. Las suscripciones FortiCare, la óptica y los inyectores PoE no tienen volumen propio en la escena y se listan aquí.</p>
+    </div>
+  </div>
 </body>
 </html>

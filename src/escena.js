@@ -197,6 +197,29 @@ export class Escena {
       this.equipos.set(spec.id, { spec, grupo, alto, despiece });
       this.grupoEquipos.add(grupo);
 
+      // Unidades reales del BOM: clona el equipo para que la escena muestre
+      // exactamente la cantidad declarada (4 PoE, 6 acceso, 9 + 2 AP).
+      const cantidad = Math.max(1, Number(spec.cantidad) || 1);
+      if (cantidad > 1 && !despiece) {
+        const cols = Math.ceil(Math.sqrt(cantidad));
+        const filas = Math.ceil(cantidad / cols);
+        const paso = Number(spec.separacion) || (spec.tipo === "punto_acceso" ? 0.5 : 0.66);
+        const ox = grupo.position.x;
+        const oz = grupo.position.z;
+        const dx = (c) => (c - (cols - 1) / 2) * paso;
+        const dz = (f) => (f - (filas - 1) / 2) * paso;
+        grupo.position.set(ox + dx(0), grupo.position.y, oz + dz(0));
+        for (let i = 1; i < cantidad; i++) {
+          const c = i % cols;
+          const f = Math.floor(i / cols);
+          const clon = grupo.clone(true);
+          clon.position.set(ox + dx(c), grupo.position.y, oz + dz(f));
+          clon.userData.spec = spec;
+          clon.userData.clon = true;
+          this.grupoEquipos.add(clon);
+        }
+      }
+
       if (spec.etiqueta !== false) {
         this.etiquetas.agregar({
           id: spec.id,

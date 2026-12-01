@@ -1,8 +1,14 @@
 # Seguridad de red, en foco
 
 Explicador 3D de preventa de una topología Fortinet: un equipo protagonista que se
-despieza, trece equipos conectados y seis etapas que cuentan cómo el tráfico entra por el
-ISP, se inspecciona en el perímetro, baja al núcleo y llega al puesto de trabajo.
+despieza, **las 16 líneas del BOM** con sus cantidades reales y seis etapas que cuentan cómo
+el tráfico entra por el ISP, se inspecciona en el perímetro, baja al núcleo y llega al
+puesto de trabajo.
+
+La escena dibuja **30 unidades** repartidas en 13 nodos: 2 FortiGate, 2 FortiSwitch 1024E,
+**4** 124G-FPOE, **6** 124F, **9** FortiAP 243K, **2** 231K, más ISP, Internet, FortiGuard,
+FortiCloud y los puestos. Las suscripciones FortiCare, la óptica (34 SFP+SR y 8 DAC) y los
+5 inyectores PoE no tienen volumen propio y se listan en el botón **Inventario BOM**.
 
 Tema claro y editorial (papel cálido, tinta verde, acento naranja). Sin backend, sin
 dependencias externas y sin build: se sirve tal cual desde GitHub Pages.
@@ -23,6 +29,9 @@ dependencias externas y sin build: se sirve tal cual desde GitHub Pages.
 | 4 | Núcleo de fibra y acceso | Agregación 10G/100G y troncales hacia el acceso PoE y de 1G |
 | 5 | Wi-Fi y usuarios | Once FortiAP Wi-Fi 7 y los puestos de la VLAN 10 |
 | 6 | Lo que el mapa deja ver | Las cinco brechas declaradas (R1–R5) |
+
+Además, el botón **Inventario BOM** abre la lista completa: 16 líneas con SKU, tipo,
+cantidad y el lugar que ocupan en la demo (95 unidades en total).
 
 ## Fuentes
 
@@ -50,7 +59,7 @@ comportamiento del equipo en términos cualitativos.
 ├─ styles.css          sistema visual (tema claro editorial)
 ├─ theme.json          tema activo: lo que dibuja la escena
 ├─ theme/              tema fuente editable
-├─ src/                motor: escena, kit de equipos, flujos, etiquetas, interfaz
+├─ src/                motor: escena, kit de equipos, flujos, etiquetas, interfaz, inventario
 ├─ vendor/             three.js vendorizado (funciona sin internet)
 ├─ capturas/           capturas de las seis etapas y la tira de cuadros
 ├─ serve.mjs           servidor estático mínimo, sin dependencias
@@ -82,6 +91,7 @@ Parámetros de URL:
 |---|---|
 | `?etapa=3` | abre directamente en la etapa 3 |
 | `?grabar=1` | oculta pistas y pie; deja el recorrido en pausa para grabar |
+| — | el botón **Inventario BOM** abre las 16 líneas; se cierra con `Esc` |
 | `?despiece=60` | fija la vista explosionada al 60 % |
 | `?xray=1` | carga con la carcasa translúcida |
 
@@ -113,7 +123,8 @@ git push -u origin main
 
 - **38/38** comprobaciones automáticas en navegador real a 1440, 768 y 390 px.
 - Sin errores de consola, sin desbordamiento horizontal, canvas no vacío.
-- **57,1 fps**, 205 draw calls y 34.296 triángulos.
+- **59,1 fps**, 271 draw calls y 43.432 triángulos (30 unidades en escena).
+- Inventario cuadrado con el BOM: 16 líneas y **95 unidades**.
 - Capturas de las seis etapas en `capturas/` (incluye `tira.png`).
 
 ## Límites

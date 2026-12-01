@@ -23,7 +23,7 @@
       "x0": -11.8,
       "z0": -6.4,
       "x1": -9.2,
-      "z1": 6,
+      "z1": 6.0,
       "color": "#3b6ea5",
       "opacidad": 0.07
     },
@@ -33,7 +33,7 @@
       "x0": -6.8,
       "z0": -2.9,
       "x1": -4.2,
-      "z1": 3,
+      "z1": 3.0,
       "color": "#df6335",
       "opacidad": 0.07
     },
@@ -43,7 +43,7 @@
       "x0": -2.3,
       "z0": -2.9,
       "x1": 0.3,
-      "z1": 3,
+      "z1": 3.0,
       "color": "#6b5b8e",
       "opacidad": 0.06
     },
@@ -64,14 +64,15 @@
       "tipo": "router",
       "nombre": "ISP fibra",
       "x": -10.5,
-      "z": -5,
+      "z": -5.0,
       "color": "#7a6a55",
       "rol": "Enlace único de salida del sitio",
       "ficha": {
         "Rol": "Salida a Internet",
         "Enlaces": "Uno, sin respaldo",
         "Riesgo": "R1"
-      }
+      },
+      "cantidad": 1
     },
     {
       "id": "internet",
@@ -84,7 +85,8 @@
       "ficha": {
         "Rol": "Red pública",
         "Control": "En el perímetro"
-      }
+      },
+      "cantidad": 1
     },
     {
       "id": "fortiguard",
@@ -97,7 +99,8 @@
       "ficha": {
         "Rol": "Servicio de firmas",
         "Consume": "Perímetro"
-      }
+      },
+      "cantidad": 1
     },
     {
       "id": "forticloud",
@@ -110,7 +113,8 @@
       "ficha": {
         "Rol": "Gestión de licencias",
         "Consume": "Perímetro y acceso"
-      }
+      },
+      "cantidad": 1
     },
     {
       "id": "fw1",
@@ -127,7 +131,8 @@
         "Rol": "Perímetro activo",
         "Interfaces": "18×GE · 8×SFP · 4×10GE",
         "Suscripción": "3 años FortiCare Premium + Enterprise Protection"
-      }
+      },
+      "cantidad": 1
     },
     {
       "id": "fw2",
@@ -142,13 +147,14 @@
       "ficha": {
         "Rol": "Perímetro en espera",
         "Alta disponibilidad": "Par con el activo"
-      }
+      },
+      "cantidad": 1
     },
     {
       "id": "core1",
       "tipo": "switch",
       "nombre": "FortiSwitch 1024E",
-      "x": -1,
+      "x": -1.0,
       "z": -1.6,
       "color": "#334155",
       "rol": "Núcleo de fibra: agregación del acceso",
@@ -156,13 +162,14 @@
         "Capa": "Núcleo",
         "Puertos": "24×SFP/SFP+ · 2×100GE",
         "Unidades": "2 equipos"
-      }
+      },
+      "cantidad": 1
     },
     {
       "id": "core2",
       "tipo": "switch",
       "nombre": "FortiSwitch 1024E",
-      "x": -1,
+      "x": -1.0,
       "z": 1.7,
       "color": "#3f4b5e",
       "rol": "Segundo nodo del núcleo: camino alterno",
@@ -170,7 +177,8 @@
         "Capa": "Núcleo",
         "Puertos": "24×SFP/SFP+ · 2×100GE",
         "Unidades": "2 equipos"
-      }
+      },
+      "cantidad": 1
     },
     {
       "id": "sw_poe",
@@ -185,7 +193,9 @@
         "Puertos": "24×2.5G · 6×10G",
         "PoE": "Hasta 780 W",
         "Unidades": "4 equipos"
-      }
+      },
+      "cantidad": 4,
+      "etiqueta": "FortiSwitch 124G-FPOE · ×4"
     },
     {
       "id": "sw_acc",
@@ -199,7 +209,9 @@
         "Capa": "Acceso",
         "Puertos": "24×1G · 4×10G",
         "Unidades": "6 equipos"
-      }
+      },
+      "cantidad": 6,
+      "etiqueta": "FortiSwitch 124F · ×6"
     },
     {
       "id": "ap243",
@@ -213,35 +225,40 @@
         "Radio": "Wi-Fi 7 tri-banda",
         "Unidades": "9 AP",
         "Antenas": "Externas"
-      }
+      },
+      "cantidad": 9,
+      "etiqueta": "FortiAP 243K · ×9"
     },
     {
       "id": "ap231",
       "tipo": "punto_acceso",
       "nombre": "FortiAP 231K",
-      "x": 8.2,
-      "z": 0,
+      "x": 8.3,
+      "z": -0.6,
       "color": "#12857a",
       "rol": "Wi-Fi 7 con antenas internas",
       "ficha": {
         "Radio": "Wi-Fi 7 tri-banda",
         "Unidades": "2 AP",
         "Antenas": "Internas"
-      }
+      },
+      "cantidad": 2,
+      "etiqueta": "FortiAP 231K · ×2"
     },
     {
       "id": "usuarios",
       "tipo": "usuario",
       "nombre": "Puestos de trabajo",
-      "x": 8.2,
-      "z": 3.2,
+      "x": 5.6,
+      "z": 2.4,
       "rot": -0.35,
       "color": "#5d6a63",
       "rol": "Usuarios de la LAN (VLAN 10)",
       "ficha": {
         "Rol": "Usuario interno",
         "Segmento": "VLAN 10"
-      }
+      },
+      "cantidad": 1
     }
   ],
   "enlaces": [
@@ -642,8 +659,8 @@
       "despiece": 0,
       "duracion": 10,
       "camara": {
-        "theta": 0.46,
-        "phi": 0.6
+        "theta": 0.44,
+        "phi": 0.86
       },
       "inspector": {
         "titulo": "El último tramo, también bajo política",
@@ -698,7 +715,7 @@
       "duracion": 10,
       "camara": {
         "theta": 0.55,
-        "phi": 0.66
+        "phi": 0.72
       },
       "inspector": {
         "titulo": "Las brechas, una por una",
@@ -734,5 +751,135 @@
       "rotuloVista": "Brechas declaradas"
     }
   ],
-  "escalaEquipos": 1.2
+  "escalaEquipos": 1.2,
+  "inventario": [
+    {
+      "n": 1,
+      "elemento": "FortiGate 120G (bundle 3 años)",
+      "sku": "FG-120G-BDL-809-36",
+      "cant": 2,
+      "tipo": "Equipo",
+      "enDemo": "fw1 y fw2 (perímetro en HA)"
+    },
+    {
+      "n": 2,
+      "elemento": "FortiSwitch 1024E",
+      "sku": "FS-1024E",
+      "cant": 2,
+      "tipo": "Equipo",
+      "enDemo": "core1 y core2"
+    },
+    {
+      "n": 3,
+      "elemento": "FortiCare Premium 3 años · FS-1024E",
+      "sku": "FC-10-S1E24-247-02-36",
+      "cant": 2,
+      "tipo": "Suscripción",
+      "enDemo": "Servicio del contrato"
+    },
+    {
+      "n": 4,
+      "elemento": "FortiSwitch 124G-FPOE",
+      "sku": "FS-124G-FPOE",
+      "cant": 4,
+      "tipo": "Equipo",
+      "enDemo": "Nodo sw_poe (4 unidades en fila)"
+    },
+    {
+      "n": 5,
+      "elemento": "FortiCare Premium 3 años · FS-124G-FPOE",
+      "sku": "FC-10-S24GF-247-02-36",
+      "cant": 4,
+      "tipo": "Suscripción",
+      "enDemo": "Servicio del contrato"
+    },
+    {
+      "n": 6,
+      "elemento": "FortiSwitch 124F",
+      "sku": "FS-124F",
+      "cant": 6,
+      "tipo": "Equipo",
+      "enDemo": "Nodo sw_acc (6 unidades en rejilla)"
+    },
+    {
+      "n": 7,
+      "elemento": "FortiCare Premium 3 años · FS-124F",
+      "sku": "FC-10-S124N-247-02-36",
+      "cant": 6,
+      "tipo": "Suscripción",
+      "enDemo": "Servicio del contrato"
+    },
+    {
+      "n": 8,
+      "elemento": "Transceptor 10GE SFP+ SR",
+      "sku": "FN-TRAN-SFP+SR",
+      "cant": 34,
+      "tipo": "Óptica",
+      "enDemo": "Interfaces de los enlaces de fibra"
+    },
+    {
+      "n": 9,
+      "elemento": "FortiAP 243K",
+      "sku": "FAP-243K-A",
+      "cant": 9,
+      "tipo": "Equipo",
+      "enDemo": "Nodo ap243 (9 unidades en rejilla)"
+    },
+    {
+      "n": 10,
+      "elemento": "FortiCare Premium 3 años · FAP-243K",
+      "sku": "FC-10-P243K-247-02-36",
+      "cant": 9,
+      "tipo": "Suscripción",
+      "enDemo": "Servicio del contrato"
+    },
+    {
+      "n": 11,
+      "elemento": "FortiAP 231K",
+      "sku": "FAP-231K-A",
+      "cant": 2,
+      "tipo": "Equipo",
+      "enDemo": "Nodo ap231 (2 unidades)"
+    },
+    {
+      "n": 12,
+      "elemento": "FortiCare Premium 3 años · FAP-231K",
+      "sku": "FC-10-P231K-247-02-36",
+      "cant": 2,
+      "tipo": "Suscripción",
+      "enDemo": "Servicio del contrato"
+    },
+    {
+      "n": 13,
+      "elemento": "Inyector PoE GPI-130",
+      "sku": "GPI-130",
+      "cant": 2,
+      "tipo": "Alimentación",
+      "enDemo": "Alimentación de puntos de acceso"
+    },
+    {
+      "n": 14,
+      "elemento": "Inyector PoE GPI-145",
+      "sku": "GPI-145",
+      "cant": 3,
+      "tipo": "Alimentación",
+      "enDemo": "Alimentación de puntos de acceso"
+    },
+    {
+      "n": 15,
+      "elemento": "Cable DAC SFP+ de 1 m",
+      "sku": "FN-CABLE-SFP+1",
+      "cant": 2,
+      "tipo": "Óptica",
+      "enDemo": "Enlaces DAC del perímetro y el núcleo"
+    },
+    {
+      "n": 16,
+      "elemento": "Cable DAC SFP+ de 3 m",
+      "sku": "FN-CABLE-SFP+3",
+      "cant": 6,
+      "tipo": "Óptica",
+      "enDemo": "Enlaces DAC del núcleo y el acceso"
+    }
+  ]
 }

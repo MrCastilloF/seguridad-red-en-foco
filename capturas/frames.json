@@ -1,6 +1,6 @@
 {
-  "url": "http://127.0.0.1:50810/",
-  "fecha": "2026-12-01T16:42:04",
+  "url": "http://127.0.0.1:58818/",
+  "fecha": "2026-12-01T17:04:54",
   "navegador": "Edg/158.0.4370.45",
   "ancho": 1600,
   "alto": 900,
@@ -21,11 +21,11 @@
       "etapaId": "conjunto",
       "titulo": "La red, de un vistazo",
       "archivo": "etapa-01.png",
-      "t_ms": 7592,
-      "bytes": 594056,
-      "fps": 60,
-      "llamadas": 209,
-      "triangulos": 35616,
+      "t_ms": 6842,
+      "bytes": 607527,
+      "fps": 58,
+      "llamadas": 276,
+      "triangulos": 46138,
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
     },
     {
@@ -34,11 +34,11 @@
       "etapaId": "perimetro",
       "titulo": "El perímetro en alta disponibilidad",
       "archivo": "etapa-02.png",
-      "t_ms": 9887,
-      "bytes": 604126,
-      "fps": 61,
-      "llamadas": 199,
-      "triangulos": 34618,
+      "t_ms": 9177,
+      "bytes": 610756,
+      "fps": 58,
+      "llamadas": 225,
+      "triangulos": 37686,
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
     },
     {
@@ -47,11 +47,11 @@
       "etapaId": "ruta",
       "titulo": "La decisión de ruta",
       "archivo": "etapa-03.png",
-      "t_ms": 12003,
-      "bytes": 607442,
+      "t_ms": 11347,
+      "bytes": 614513,
       "fps": 60,
-      "llamadas": 217,
-      "triangulos": 36132,
+      "llamadas": 243,
+      "triangulos": 39838,
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
     },
     {
@@ -60,11 +60,11 @@
       "etapaId": "nucleo",
       "titulo": "Núcleo de fibra y acceso",
       "archivo": "etapa-04.png",
-      "t_ms": 14051,
-      "bytes": 581342,
-      "fps": 60,
-      "llamadas": 208,
-      "triangulos": 33456,
+      "t_ms": 14052,
+      "bytes": 587112,
+      "fps": 61,
+      "llamadas": 254,
+      "triangulos": 38390,
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
     },
     {
@@ -73,11 +73,11 @@
       "etapaId": "wifi",
       "titulo": "Wi-Fi y usuarios",
       "archivo": "etapa-05.png",
-      "t_ms": 16011,
-      "bytes": 544752,
+      "t_ms": 16435,
+      "bytes": 581059,
       "fps": 60,
-      "llamadas": 156,
-      "triangulos": 21562,
+      "llamadas": 225,
+      "triangulos": 30584,
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
     },
     {
@@ -86,19 +86,19 @@
       "etapaId": "brechas",
       "titulo": "Lo que el mapa deja ver",
       "archivo": "etapa-06.png",
-      "t_ms": 18165,
-      "bytes": 605690,
-      "fps": 57,
-      "llamadas": 226,
-      "triangulos": 39026,
+      "t_ms": 19248,
+      "bytes": 627667,
+      "fps": 48,
+      "llamadas": 305,
+      "triangulos": 51170,
       "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
     }
   ],
   "video": null,
   "tira": {
     "archivo": "tira.png",
-    "bytes": 257919,
+    "bytes": 266245,
     "columnas": 6
   },
-  "duracion_s": 22.67
+  "duracion_s": 25.24
 }
