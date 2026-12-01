@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "titulo": "Seguridad de red, en foco",
+    "categoria": "Fortinet · Red y ciberseguridad",
+    "subtitulo": "La topología del proyecto explicada en seis etapas: el tráfico entra por el ISP, se inspecciona en el perímetro, baja al núcleo y llega al puesto de trabajo.",
+    "rotuloVista": "Vista de conjunto",
+    "aviso": "Estudio ilustrativo · Referencia 1 · sin logos ni cifras de producto",
+    "etiqueta": "Preventa · Referencia 1"
+  },
+  "suelo": {
+    "color": "#efeade",
+    "margen": 0.8
+  },
+  "camara": {
+    "fov": 38,
+    "theta": 0.5,
+    "phi": 0.62
+  },
+  "zonas": [
+    { "id": "zn_nube", "nombre": "Internet y servicios", "x0": -11.8, "z0": -6.4, "x1": -9.2, "z1": 6.0,
+      "color": "#3b6ea5", "opacidad": 0.07 },
+    { "id": "zn_per", "nombre": "Perímetro", "x0": -6.8, "z0": -2.9, "x1": -4.2, "z1": 3.0,
+      "color": "#df6335", "opacidad": 0.07 },
+    { "id": "zn_nuc", "nombre": "Núcleo", "x0": -2.3, "z0": -2.9, "x1": 0.3, "z1": 3.0,
+      "color": "#6b5b8e", "opacidad": 0.06 },
+    { "id": "zn_lan", "nombre": "Acceso y Wi-Fi", "x0": 2.3, "z0": -4.5, "x1": 9.6, "z1": 4.5,
+      "color": "#0f5c4f", "opacidad": 0.07 }
+  ],
+  "dispositivos": [
+    { "id": "isp", "tipo": "router", "nombre": "ISP fibra", "x": -10.5, "z": -5.0,
+      "color": "#7a6a55",
+      "rol": "Enlace único de salida del sitio",
+      "ficha": { "Rol": "Salida a Internet", "Enlaces": "Uno, sin respaldo", "Riesgo": "R1" } },
+    { "id": "internet", "tipo": "internet", "nombre": "Internet", "x": -10.5, "z": -1.7,
+      "color": "#3b6ea5",
+      "rol": "Tráfico público que entra y sale",
+      "ficha": { "Rol": "Red pública", "Control": "En el perímetro" } },
+    { "id": "fortiguard", "tipo": "nube", "nombre": "FortiGuard", "x": -10.5, "z": 1.6,
+      "color": "#2f7d6a",
+      "rol": "Firmas y ratings para los controles",
+      "ficha": { "Rol": "Servicio de firmas", "Consume": "Perímetro" } },
+    { "id": "forticloud", "tipo": "nube", "nombre": "FortiCloud", "x": -10.5, "z": 4.9,
+      "color": "#4a6b8c",
+      "rol": "Activación y licencias del sitio",
+      "ficha": { "Rol": "Gestión de licencias", "Consume": "Perímetro y acceso" } },
+
+    { "id": "fw1", "tipo": "firewall", "nombre": "FortiGate 120G", "x": -5.5, "z": -1.6,
+      "despiece": true, "escala": 1.05, "marca": "SEGURIDAD", "color": "#0f5c4f",
+      "rol": "Inspecciona, decide la ruta y registra la sesión",
+      "ficha": {
+        "Rol": "Perímetro activo",
+        "Interfaces": "18×GE · 8×SFP · 4×10GE",
+        "Suscripción": "3 años FortiCare Premium + Enterprise Protection"
+      } },
+    { "id": "fw2", "tipo": "firewall", "nombre": "FortiGate 120G · HA", "x": -5.5, "z": 1.7,
+      "escala": 1.05, "marca": "SEGURIDAD", "color": "#146b5c",
+      "rol": "Nodo pasivo del par: sostiene la sesión",
+      "ficha": { "Rol": "Perímetro en espera", "Alta disponibilidad": "Par con el activo" } },
+
+    { "id": "core1", "tipo": "switch", "nombre": "FortiSwitch 1024E", "x": -1.0, "z": -1.6,
+      "color": "#334155",
+      "rol": "Núcleo de fibra: agregación del acceso",
+      "ficha": { "Capa": "Núcleo", "Puertos": "24×SFP/SFP+ · 2×100GE", "Unidades": "2 equipos" } },
+    { "id": "core2", "tipo": "switch", "nombre": "FortiSwitch 1024E", "x": -1.0, "z": 1.7,
+      "color": "#3f4b5e",
+      "rol": "Segundo nodo del núcleo: camino alterno",
+      "ficha": { "Capa": "Núcleo", "Puertos": "24×SFP/SFP+ · 2×100GE", "Unidades": "2 equipos" } },
+
+    { "id": "sw_poe", "tipo": "switch", "nombre": "FortiSwitch 124G-FPOE", "x": 3.5, "z": -1.6,
+      "color": "#3f4b47",
+      "rol": "Acceso multigigabit con PoE",
+      "ficha": { "Capa": "Acceso", "Puertos": "24×2.5G · 6×10G", "PoE": "Hasta 780 W", "Unidades": "4 equipos" } },
+    { "id": "sw_acc", "tipo": "switch", "nombre": "FortiSwitch 124F", "x": 3.5, "z": 1.7,
+      "color": "#55635e",
+      "rol": "Acceso de 1G para puestos de trabajo",
+      "ficha": { "Capa": "Acceso", "Puertos": "24×1G · 4×10G", "Unidades": "6 equipos" } },
+
+    { "id": "ap243", "tipo": "punto_acceso", "nombre": "FortiAP 243K", "x": 8.2, "z": -3.2,
+      "color": "#0f766e",
+      "rol": "Wi-Fi 7 con antenas externas",
+      "ficha": { "Radio": "Wi-Fi 7 tri-banda", "Unidades": "9 AP", "Antenas": "Externas" } },
+    { "id": "ap231", "tipo": "punto_acceso", "nombre": "FortiAP 231K", "x": 8.2, "z": 0.0,
+      "color": "#12857a",
+      "rol": "Wi-Fi 7 con antenas internas",
+      "ficha": { "Radio": "Wi-Fi 7 tri-banda", "Unidades": "2 AP", "Antenas": "Internas" } },
+    { "id": "usuarios", "tipo": "usuario", "nombre": "Puestos de trabajo", "x": 8.2, "z": 3.2,
+      "rot": -0.35, "color": "#5d6a63",
+      "rol": "Usuarios de la LAN (VLAN 10)",
+      "ficha": { "Rol": "Usuario interno", "Segmento": "VLAN 10" } }
+  ],
+  "enlaces": [
+    { "id": "isp-fw", "de": "isp", "a": "fw1", "color": "#b4501c", "grosor": 0.026, "particulas": 5 },
+    { "id": "net-fw", "de": "internet", "a": "fw1", "color": "#3b6ea5", "grosor": 0.022, "particulas": 4 },
+    { "id": "ha", "de": "fw1", "a": "fw2", "color": "#0f5c4f", "grosor": 0.02, "particulas": 3 },
+    { "id": "guard", "de": "fw1", "a": "fortiguard", "color": "#2f7d6a", "grosor": 0.014, "particulas": 2 },
+    { "id": "cloud", "de": "fw1", "a": "forticloud", "color": "#4a6b8c", "grosor": 0.014, "particulas": 2 },
+    { "id": "fw-core1", "de": "fw1", "a": "core1", "color": "#0f5c4f", "grosor": 0.024, "particulas": 5 },
+    { "id": "fw-core2", "de": "fw2", "a": "core2", "color": "#146b5c", "grosor": 0.022, "particulas": 4 },
+    { "id": "core-link", "de": "core1", "a": "core2", "color": "#6b5b8e", "grosor": 0.02, "particulas": 3 },
+    { "id": "core-poe", "de": "core1", "a": "sw_poe", "color": "#2f7d6a", "grosor": 0.022, "particulas": 4 },
+    { "id": "core-acc", "de": "core2", "a": "sw_acc", "color": "#2f7d6a", "grosor": 0.022, "particulas": 4 },
+    { "id": "poe-ap243", "de": "sw_poe", "a": "ap243", "color": "#0f766e", "grosor": 0.016, "particulas": 3 },
+    { "id": "acc-ap231", "de": "sw_acc", "a": "ap231", "color": "#12857a", "grosor": 0.016, "particulas": 3 },
+    { "id": "acc-usr", "de": "sw_acc", "a": "usuarios", "color": "#5d6a63", "grosor": 0.016, "particulas": 3 }
+  ],
+  "etiquetas": [
+    { "id": "reenvio", "texto": "Reenvío acelerado", "dispositivo": "fw1", "ancla": "np7",
+      "punto": [0, 0.34, 0.08], "etapas": [1] },
+    { "id": "control", "texto": "Control y política", "dispositivo": "fw1", "ancla": "cpu",
+      "punto": [0, 0.28, 0.1], "etapas": [1] },
+    { "id": "fuente", "texto": "Fuente redundante", "dispositivo": "fw1", "ancla": "psu",
+      "punto": [0, 0.3, 0], "etapas": [1] }
+  ],
+  "etapas": [
+    {
+      "id": "conjunto", "icono": "entrada", "titulo": "La red, de un vistazo",
+      "caption": "Internet, perímetro, núcleo y acceso: todo el tráfico que cruza el sitio pasa por el mismo control.",
+      "enfoque": ["isp", "fw1", "core1", "sw_poe", "ap243"],
+      "flujos": ["isp-fw", "fw-core1", "core-poe"],
+      "despiece": 0, "duracion": 10,
+      "camara": { "theta": 0.55, "phi": 0.55 },
+      "inspector": {
+        "titulo": "Cuatro zonas, un punto de control",
+        "texto": "El sitio se organiza en Internet y servicios, perímetro, núcleo y acceso con Wi-Fi. El perímetro concentra la inspección y desde ahí se administra el resto de la red.",
+        "puntos": [
+          "El perímetro es un solo punto de inspección, no una suma de equipos sueltos.",
+          "El núcleo y el acceso cuelgan del perímetro.",
+          "Los servicios de firmas y licencias viven fuera de la red del sitio."
+        ]
+      },
+      "metricas": {
+        "principal": { "valor": "Una", "unidad": "red", "etiqueta": "Cuatro zonas bajo el mismo control" },
+        "detalle": [
+          { "etiqueta": "Zonas", "valor": "4" },
+          { "etiqueta": "Equipos", "valor": "13" },
+          { "etiqueta": "Control", "valor": "Perímetro" }
+        ]
+      },
+      "rotuloVista": "Vista de conjunto"
+    },
+    {
+      "id": "perimetro", "icono": "despiece", "titulo": "El perímetro en alta disponibilidad",
+      "caption": "Dos FortiGate 120G: uno decide, el otro espera sincronizado. La tapa se abre para ver por qué.",
+      "enfoque": ["isp", "internet", "fw1", "fw2"],
+      "flujos": ["isp-fw", "net-fw", "ha"],
+      "despiece": 1, "xray": false, "duracion": 11,
+      "camara": { "theta": 0.30, "phi": 0.90 },
+      "inspector": {
+        "titulo": "La anatomía del control",
+        "texto": "La carcasa se abre: los puertos concentran los enlaces, el reenvío mueve el tráfico y el procesador de control decide. La fuente redundante evita que la energía sea el punto único de falla.",
+        "puntos": [
+          "El par comparte estado: la sesión sobrevive si un nodo falla.",
+          "El reenvío acelerado no compite con la inspección.",
+          "Sin segundo proveedor de Internet, la continuidad del enlace no está cubierta (R1)."
+        ]
+      },
+      "metricas": {
+        "principal": { "valor": "Par", "unidad": "en HA", "etiqueta": "Un activo y un pasivo sincronizados" },
+        "detalle": [
+          { "etiqueta": "Energía", "valor": "Redundante" },
+          { "etiqueta": "Control", "valor": "Separado del reenvío" },
+          { "etiqueta": "Salida WAN", "valor": "Una sola" }
+        ]
+      },
+      "rotuloVista": "Despiece del perímetro"
+    },
+    {
+      "id": "ruta", "icono": "politica", "titulo": "La decisión de ruta",
+      "caption": "El tráfico elige el mejor camino disponible hacia el núcleo, sin perder la sesión.",
+      "enfoque": ["isp", "internet", "fw1", "fw2", "core1", "core2"],
+      "flujos": ["isp-fw", "net-fw", "fw-core1", "fw-core2", "core-link"],
+      "despiece": 0, "duracion": 10,
+      "camara": { "theta": 0.50, "phi": 0.72 },
+      "inspector": {
+        "titulo": "Una decisión por sesión",
+        "texto": "Cada flujo se evalúa una vez: política, traducción de direcciones y ruta salen de la misma decisión. El par de núcleo ofrece dos caminos y el enlace de 100G los mantiene sincronizados.",
+        "puntos": [
+          "La ruta se recuerda en la sesión: no se reevalúa cada paquete.",
+          "El segundo FortiGate toma el control si el activo deja de responder.",
+          "La ruta alterna del núcleo evita depender de un solo conmutador."
+        ]
+      },
+      "metricas": {
+        "principal": { "valor": "Ruta", "unidad": "por sesión", "etiqueta": "El tráfico elige el mejor camino y lo conserva" },
+        "detalle": [
+          { "etiqueta": "Criterio", "valor": "Política y estado del enlace" },
+          { "etiqueta": "Núcleo", "valor": "Dos caminos" },
+          { "etiqueta": "Sesión", "valor": "Sin corte" }
+        ]
+      },
+      "rotuloVista": "Decisión de ruta"
+    },
+    {
+      "id": "nucleo", "icono": "enlace", "titulo": "Núcleo de fibra y acceso",
+      "caption": "Dos conmutadores de núcleo en 10G y 100G reparten hacia el acceso PoE y de 1G.",
+      "enfoque": ["fw1", "core1", "core2", "sw_poe", "sw_acc"],
+      "flujos": ["fw-core1", "fw-core2", "core-link", "core-poe", "core-acc"],
+      "despiece": 0, "duracion": 10,
+      "camara": { "theta": 0.5, "phi": 0.6 },
+      "inspector": {
+        "titulo": "La ruta también se decide abajo",
+        "texto": "El núcleo agrega la fibra del acceso y ofrece el camino alterno. Los FortiSwitch 124G-FPOE alimentan los puntos de acceso y los 124F conectan puestos, con uplinks de 10G hacia el núcleo.",
+        "puntos": [
+          "Los enlaces troncales llevan varias VLAN etiquetadas.",
+          "El PoE de acceso evita inyectores por cada punto de acceso.",
+          "El núcleo se administra desde el perímetro, sin consola aparte."
+        ]
+      },
+      "metricas": {
+        "principal": { "valor": "Fibra", "unidad": "10G y 100G", "etiqueta": "El núcleo sostiene la agregación del sitio" },
+        "detalle": [
+          { "etiqueta": "Núcleo", "valor": "2 equipos" },
+          { "etiqueta": "Acceso PoE", "valor": "4 equipos" },
+          { "etiqueta": "Acceso 1G", "valor": "6 equipos" }
+        ]
+      },
+      "rotuloVista": "Núcleo y acceso"
+    },
+    {
+      "id": "wifi", "icono": "salida", "titulo": "Wi-Fi y usuarios",
+      "caption": "Once FortiAP Wi-Fi 7 y los puestos de la VLAN 10 cierran el recorrido del tráfico.",
+      "enfoque": ["sw_poe", "sw_acc", "ap243", "ap231", "usuarios"],
+      "flujos": ["poe-ap243", "acc-ap231", "acc-usr", "core-poe", "core-acc"],
+      "despiece": 0, "duracion": 10,
+      "camara": { "theta": 0.46, "phi": 0.6 },
+      "inspector": {
+        "titulo": "El último tramo, también bajo política",
+        "texto": "Los puntos de acceso cuelgan del switch PoE y los puestos del switch de acceso. El segmento del usuario (VLAN 10) se decide en el perímetro, no en el cable.",
+        "puntos": [
+          "Nueve FortiAP 243K con antenas externas y dos 231K internas.",
+          "Cinco inyectores PoE para once AP: el resto toma PoE del switch (R4).",
+          "La banda de 6 GHz depende de la aprobación regulatoria local (R5)."
+        ]
+      },
+      "metricas": {
+        "principal": { "valor": "Wi-Fi 7", "unidad": "tri-banda", "etiqueta": "Once puntos de acceso bajo el mismo control" },
+        "detalle": [
+          { "etiqueta": "FortiAP 243K", "valor": "9" },
+          { "etiqueta": "FortiAP 231K", "valor": "2" },
+          { "etiqueta": "Inyectores PoE", "valor": "5" }
+        ]
+      },
+      "rotuloVista": "Wi-Fi y usuarios"
+    },
+    {
+      "id": "brechas", "icono": "registro", "titulo": "Lo que el mapa deja ver",
+      "caption": "Cinco brechas declaradas en el análisis: alcance, no fallas de configuración.",
+      "enfoque": ["isp", "fw1", "sw_acc", "ap243"],
+      "flujos": ["isp-fw", "fw-core1", "core-acc", "poe-ap243"],
+      "despiece": 0, "duracion": 10,
+      "camara": { "theta": 0.55, "phi": 0.66 },
+      "inspector": {
+        "titulo": "Las brechas, una por una",
+        "texto": "El mapa no oculta lo que falta: cada riesgo tiene su equipo. R1, un solo proveedor de Internet; R2, acceso sin NAC ni 802.1X; R3, registros sin analizador central; R4, cinco inyectores para once AP; R5, banda de 6 GHz sujeta a regulación.",
+        "puntos": [
+          "R1: el enlace del ISP no tiene respaldo.",
+          "R2: la segmentación depende de la VLAN y del puerto.",
+          "R3: la retención de registros queda en el firewall.",
+          "R4 y R5: inyectores insuficientes y 6 GHz por aprobar."
+        ]
+      },
+      "metricas": {
+        "principal": { "valor": "5", "unidad": "brechas", "etiqueta": "Declaradas en el análisis del proyecto" },
+        "detalle": [
+          { "etiqueta": "Enlace", "valor": "Sin respaldo" },
+          { "etiqueta": "Acceso", "valor": "Sin NAC" },
+          { "etiqueta": "Registro", "valor": "En el firewall" }
+        ]
+      },
+      "rotuloVista": "Brechas declaradas"
+    }
+  ],
+  "escalaEquipos": 1.2
+}
