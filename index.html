@@ -30,6 +30,10 @@
     </div>
 
     <div class="cabecera-acciones">
+      <button class="boton fantasma" type="button" id="abrir-remediacion" aria-haspopup="dialog" aria-controls="remediacion" title="Resolver los cinco riesgos declarados">
+        <svg class="icono" aria-hidden="true"><use href="#i-politica"></use></svg>
+        <span>Resolver issues</span>
+      </button>
       <button class="boton fantasma" type="button" id="abrir-inventario" aria-haspopup="dialog" aria-controls="inventario" title="Ver las 16 líneas del BOM">
         <svg class="icono" aria-hidden="true"><use href="#i-inspector"></use></svg>
         <span>Inventario BOM</span>
@@ -229,6 +233,7 @@
 
 <script type="module" src="./src/main.js"></script>
   <script type="module" src="./src/inventario.js"></script>
+  <script type="module" src="./src/remediacion.js"></script>
   <div class="inventario" id="inventario" role="dialog" aria-modal="true" aria-labelledby="inventario-titulo" hidden>
     <div class="inventario-panel">
       <header class="inventario-cabeza">
@@ -237,7 +242,7 @@
           <h2 id="inventario-titulo">Todo lo que compone la solución</h2>
         </div>
         <button class="icono-boton" type="button" id="cerrar-inventario" aria-label="Cerrar inventario">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </header>
       <div class="inventario-tabla-envoltura">
@@ -252,6 +257,32 @@
         </table>
       </div>
       <p class="inventario-pie">Los equipos se dibujan por familia: cada nodo muestra las unidades reales de su línea. Las suscripciones FortiCare, la óptica y los inyectores PoE no tienen volumen propio en la escena y se listan aquí.</p>
+    </div>
+  </div>
+  <div class="remediacion" id="remediacion" role="dialog" aria-modal="true" aria-labelledby="remediacion-titulo" hidden>
+    <div class="remediacion-panel">
+      <header class="remediacion-cabeza">
+        <div>
+          <p class="remediacion-eyebrow">Plan de remediación · 5 riesgos declarados</p>
+          <h2 id="remediacion-titulo">Resolver issues</h2>
+          <p class="remediacion-sub">Cada ejecución aplica la mitigación, deja la acción registrada y sella el equipo afectado en la escena.</p>
+        </div>
+        <div class="remediacion-acciones">
+          <span class="remediacion-contador" id="remediacion-contador">0 / 5 resueltos</span>
+          <button class="boton primario" type="button" id="remediacion-todo">Ejecutar todo</button>
+          <button class="icono-boton" type="button" id="cerrar-remediacion" aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="remediacion-cuerpo">
+        <div class="remediacion-lista" id="remediacion-lista"></div>
+        <aside class="remediacion-bitacora-caja">
+          <h3>Acciones ejecutadas</h3>
+          <ol class="remediacion-bitacora" id="remediacion-bitacora"></ol>
+          <p class="remediacion-nota">Registro de la sesión. En la demo la ejecución es simulada: no se conecta a ningún equipo.</p>
+        </aside>
+      </div>
     </div>
   </div>
 </body>

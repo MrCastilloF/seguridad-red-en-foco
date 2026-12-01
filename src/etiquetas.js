@@ -27,6 +27,7 @@ export class Etiquetas {
   agregar({ id, texto, objeto, punto, tipo = "dispositivo", color, etapas = null, desde = 0, dispositivoId = null }) {
     const el = document.createElement("div");
     el.className = "etiqueta";
+    el.dataset.dispositivo = dispositivoId || "";
     el.dataset.interna = tipo === "interna" ? "true" : "false";
     el.dataset.tipo = tipo;
     el.textContent = texto;
